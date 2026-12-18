@@ -18,8 +18,8 @@ argument_specs:
       php_min_versions:
         type: dict
         default:
-          "8.4": "8.4.27"
-          "8.5": "8.5.12"
+          "8.4": "8.4.29"
+          "8.5": "8.5.14"
         description:
           - Lowest patch release allowed for each PHP minor version.
           - After installing and upgrading, the role fails if the C(php) CLI or C(php-fpm) binary is older than this.

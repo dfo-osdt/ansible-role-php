@@ -106,8 +106,8 @@ The role sets the fact `php_upgraded` to `true` when it upgraded any PHP package
 
 ```yaml
 php_min_versions:
-  "8.4": "8.4.27"
-  "8.5": "8.5.12"
+  "8.4": "8.4.29"
+  "8.5": "8.5.14"
 ```
 
 On every run, after installing and upgrading, the role runs `php<version> -v` and `php-fpm<version> -v`. If either is older than the floor, **the play fails**. This catches:
@@ -178,7 +178,7 @@ ansible-playbook server-setup.yml --tags php_upgrade
 | Variable | Description | Type | Default |
 |---|---|---|---|
 | `php_version` | PHP minor version to install, for example `8.4` or `8.5`. Must have an entry in `php_min_versions`. | str | `8.5` |
-| `php_min_versions` | Lowest patch release allowed for each PHP minor version. After installing and upgrading, the role fails if the `php` CLI or `php-fpm` binary is older than this. The defaults are raised on `main` whenever PHP ships a security fix. Override only to raise a floor ahead of the role. | dict | `{"8.4": "8.4.27", "8.5": "8.5.12"}` |
+| `php_min_versions` | Lowest patch release allowed for each PHP minor version. After installing and upgrading, the role fails if the `php` CLI or `php-fpm` binary is older than this. The defaults are raised on `main` whenever PHP ships a security fix. Override only to raise a floor ahead of the role. | dict | `{"8.4": "8.4.29", "8.5": "8.5.14"}` |
 | `php_extensions` | Extensions installed as `php<version>-<name>`, for example `pgsql`, `mysql` or `redis`. `fpm`, `cli` and `common` are always installed. Setting this replaces the default list, so include the defaults you still want. | list of `str` | `['bcmath', 'curl', 'gd', 'intl', 'mbstring', 'xml', 'zip']` |
 | `php_upgrade` | Upgrade the installed `php<version>-*` packages to the latest available release on every run. Other packages are never upgraded. Sets the fact `php_upgraded` to `true` when anything was upgraded, so a playbook can restart queue workers. | bool | `True` |
 | `php_sury_uri` | URI of the PHP APT repository. | str | `https://packages.sury.org/php/` |

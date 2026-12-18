@@ -5,7 +5,7 @@ provisioner:
     host_vars:
       instance:
         verify_php_version: "8.5"
-        verify_min_version: "8.5.12"
+        verify_min_version: "8.5.14"
         verify_packages: [php8.5, php8.5-fpm, php8.5-cli, php8.5-common, php8.5-bcmath, php8.5-curl,
                           php8.5-gd, php8.5-intl, php8.5-mbstring, php8.5-xml, php8.5-zip]
         verify_ini: {}
